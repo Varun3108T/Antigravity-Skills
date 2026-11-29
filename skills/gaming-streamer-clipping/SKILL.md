@@ -12,8 +12,8 @@ description: >-
 
 ## Local Environment & Tool Paths
 
-- **Python venv:** `.venv\Scripts\python.exe` (with `.venv\Lib\site-packages\_nvidia_cuda_dlls.pth` auto-registering `nvidia/*/bin` CUDA 12 DLLs for `ctranslate2` instead of `sitecustomize.py`, which can be shadowed)
-- **yt-dlp:** `.venv\Scripts\yt-dlp.exe` (use `-4` to avoid IPv6 stalls, and pass `--cookies cookies.txt` when `cookies.txt` is present in the workspace for authenticated YouTube access)
+- **Python venv:** `.venv\Scripts\python.exe`
+- **yt-dlp:** `.venv\Scripts\yt-dlp.exe`
 - **FFmpeg / FFprobe:** `.venv\Lib\site-packages\static_ffmpeg\bin\win32\ffmpeg.EXE` and `ffprobe.EXE` (includes `libass` and NVIDIA `h264_nvenc`)
 - **Whisper cache:** `~/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3`
 - **No watermarks** on rendered clips unless explicitly requested.
@@ -31,9 +31,8 @@ description: >-
 ### 1. Download (1080p MP4)
 Use `yt-dlp` with `--ffmpeg-location` pointing to the `static_ffmpeg` bin directory:
 ```powershell
-.venv\Scripts\yt-dlp.exe -4 --ffmpeg-location "<static_ffmpeg_dir>" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 "<URL>" -o "source_video.mp4" --no-playlist
+.venv\Scripts\yt-dlp.exe --ffmpeg-location "<static_ffmpeg_dir>" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]" --merge-output-format mp4 "<URL>" -o "source_video.mp4" --no-playlist
 ```
-- **Multi-hour livestreams/VODs:** Inspect metadata and top timestamped comments first (`--skip-download --write-comments --extractor-args "youtube:max_comments=120,all,0,0;comment_sort=top"`), then download only the best candidate windows with `--download-sections "*START-END"` and `-o "raw_clips/seg_%(section_start)s.mp4"` (omit `--force-keyframes-at-cuts` so FFmpeg stream-copies quickly instead of CPU re-encoding).
 
 ### 2. Local Transcription (`faster-whisper` `large-v3`)
 - Extract 16kHz mono PCM WAV via `ffmpeg`.
@@ -56,9 +55,9 @@ Use `yt-dlp` with `--ffmpeg-location` pointing to the `static_ffmpeg` bin direct
    - Mixes mood-matched BGM with `sidechaincompress` voice ducking + millisecond-timed SFX (`adelay`, `amix=normalize=0`, `alimiter=limit=0.95`).
 3. **Tier 3 — Aura / Phonk Montage:**
    - Analyze Phonk track (`lowpass=f=180` RMS jump + onset autocorrelation) to find exact `drop_sec` and `beat_sec` (BPM).
-   - Align buildup -> bass drop onto the clip's climax (`bgm_offset = max(0, drop_sec - climax_t)`), passing `-stream_loop -1` before shorter Phonk tracks so BGM never cuts out early.
+   - Align buildup -> bass drop onto the clip's climax (`bgm_offset = max(0, drop_sec - climax_t)`).
    - Add `6px` white split-screen divider bar (`y=957`), vivid HDR CC -> `0.14s` white exposure flash at `drop_t` -> dark high-contrast Aura CC + beat-synced camera shake & brightness pulses.
-   - Burn dual-layer neon glow ASS captions (blurred outer glow layer + sharp foreground; cyan setup, neon green italic hype, fiery red/yellow rage + `*WAIT FOR IT*` callout). Avoid Unicode emojis in `Arial Black` ASS text (Windows `libass` renders missing glyphs as boxes); use transparent 3D PNG stickers instead.
+   - Burn dual-layer neon glow ASS captions (blurred outer glow layer + sharp foreground; cyan setup, neon green italic hype, fiery red/yellow rage + `*WAIT FOR IT*` callout).
    - Overlay bouncing `260x260` 3D stickers on the center seam; automatically shift captions to `y=1150` while a sticker is active.
 
 ### 5. Vertical Thumbnails / Covers (`thumbnails/`)
