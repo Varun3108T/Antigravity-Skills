@@ -1,6 +1,6 @@
 # Antigravity Skills
 
-A curated collection of production-ready **Antigravity Agent Skills** (`SKILL.md`) for end-to-end local video clipping, long-form YouTube highlight editing, and investigative documentary production — built for fast Windows + NVIDIA CUDA / NVENC workflows.
+A curated collection of production-ready **Antigravity Agent Skills** (`SKILL.md`) for end-to-end local YouTube Shorts creation, Instagram Reels clipping campaigns, long-form YouTube highlight editing, and investigative documentary production — built for fast Windows + NVIDIA CUDA / NVENC workflows.
 
 ---
 
@@ -8,7 +8,8 @@ A curated collection of production-ready **Antigravity Agent Skills** (`SKILL.md
 
 | Skill | Format | What It Does |
 |---|---|---|
-| **[gaming-streamer-clipping](skills/gaming-streamer-clipping/SKILL.md)** | `9:16` Vertical (`1080x1920 @ 60fps`) | Converts YouTube VODs and livestreams into viral Shorts / Reels / TikToks with local `faster-whisper` (`large-v3`) CUDA transcription (English/Hindi/Hinglish), per-clip facecam/gameplay crop detection, meme SFX/BGM ducking, 3D emoji stickers, and **Tier 3 Brazilian Phonk / Aura** beat-drop edits. |
+| **[yt-shorts-creation](skills/yt-shorts-creation/SKILL.md)** | `9:16` YouTube Shorts (`1080x1920 @ 60fps/30fps`) | Retention & SEO-focused YouTube Shorts pipeline split into **3 calibrated sub-types**: (1) **[Gaming Stream Clipping](skills/yt-shorts-creation/references/gaming-stream-clipping.md)** (split-screen, mood-matched BGM/SFX, Aura/Phonk), (2) **[Motivational Shorts Clipping](skills/yt-shorts-creation/references/motivational-shorts-clipping.md)** (5 templates calibrated up to 4.48M views), and (3) **[Emotional Shorts Clipping](skills/yt-shorts-creation/references/emotional-shorts-clipping.md)** (4 templates calibrated up to 3.13M views) — plus matching `1080x1920` thumbnails & per-clip SEO tags. |
+| **[instagram-reels-creation](skills/instagram-reels-creation/SKILL.md)** | `9:16` Instagram Reels (`1080x1920 @ 60fps/30fps`) | Share-first & Loop-first Instagram Reels pipeline built for paid clipping campaigns (movie/TV promos, IRL Kick/Twitch streamers, dating/live shows). Handles strict IG UI safe zones, uncropped cinema/crowd cards, official brand logos/banners, commercially cleared/original audio, approved non-AI covers, and campaign captions/pinned comments. |
 | **[gaming-highlight-making](skills/gaming-highlight-making/SKILL.md)** | `16:9` Widescreen (`1920x1080 @ 60fps`) | Turns multi-hour gaming livestreams into narrative long-form YouTube highlight episodes (20+ min) using YouTube's Most Replayed heatmap + captions, segment-only stream slicing, chapter cards, and matching `1280x720` high-CTR thumbnails. |
 | **[investigative-doc-editing](skills/investigative-doc-editing/SKILL.md)** | `16:9` or `9:16` Documentary | Cinematic investigative documentary, OSINT breakdown, and mystery video-essay pipeline featuring dark forensic grading, Ken Burns evidence cards, animated highlighter sweeps, dark ambient sidechain scoring, and surgical reveal sound design. |
 
@@ -20,7 +21,13 @@ A curated collection of production-ready **Antigravity Agent Skills** (`SKILL.md
 antigravity-skills/
 ├── README.md
 └── skills/
-    ├── gaming-streamer-clipping/
+    ├── yt-shorts-creation/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── gaming-stream-clipping.md
+    │       ├── motivational-shorts-clipping.md
+    │       └── emotional-shorts-clipping.md
+    ├── instagram-reels-creation/
     │   └── SKILL.md
     ├── gaming-highlight-making/
     │   └── SKILL.md
@@ -36,13 +43,13 @@ Copy any skill folder (or all of `skills/`) into your workspace's `.agents/skill
 
 ```powershell
 # Clone the repo
-git clone https://github.com/Varun3108T/antigravity-skills.git
+git clone https://github.com/Varun3108T/Antigravity-Skills.git
 
 # Copy skills into your Antigravity workspace
-Copy-Item -Recurse antigravity-skills\skills\* <your-workspace>\.agents\skills\
+Copy-Item -Recurse Antigravity-Skills\skills\* <your-workspace>\.agents\skills\
 ```
 
-Antigravity automatically discovers `SKILL.md` files via progressive disclosure and loads the matching skill whenever you ask it to clip a VOD, assemble a highlight episode, or edit a documentary.
+Antigravity automatically discovers `SKILL.md` files via progressive disclosure and loads the matching skill whenever you ask it to create YouTube Shorts, cut campaign-compliant Instagram Reels, assemble a highlight episode, or edit a documentary.
 
 ---
 
@@ -67,4 +74,4 @@ python -m venv .venv
 
 ## Contributing / Adding More Skills
 
-Each new skill lives in its own folder under `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name` and `description`) plus clear local tool paths, workflow steps, and mandatory verification checks.
+Each new skill lives in its own folder under `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name` and `description`), optional `references/` playbooks, local tool paths, workflow steps, and mandatory verification checks.
