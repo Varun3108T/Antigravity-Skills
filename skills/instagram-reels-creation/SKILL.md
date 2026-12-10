@@ -53,5 +53,5 @@ Before cutting any campaign Reel, read the campaign brief in full and enforce ev
 
 1. **Rendered MP4(s):** `1080x1920`, `30fps` or `60fps`, `h264_nvenc`, `yuv420p`, AAC `192k` `48kHz`, `+faststart`.
 2. **Approved Cover (`thumbnails/`):** Matching `1080x1920` JPG extracted from approved footage.
-3. **Campaign Copy (`campaign_copy.md`):** Exact required hashtags, `@mentions`, bio links, release dates/platforms, and copy-paste **Pinned Comment** (debate bait or required campaign CTA link).
-4. **Verification:** Run `ffprobe` on all outputs and visually inspect a rendered frame strip (checking safe zones, logo/banner placement, zero caption overlap, and crop alignment) before delivering clickable `file:///` links.
+3. **Campaign Copy (`campaign_copy.md` + Inline in Chat Reply):** Always provide the **copy-paste compliant caption**, **exact required hashtags / `@mentions`**, **pinned comment**, **approved cover file**, and a concise **"Things to Do Before/After Posting" compliance checklist** directly in the final chat response for every Reel delivered (never hide it only inside a markdown file).
+4. **Verification:** Run `ffprobe` + audio RMS check (confirming non-zero audio through the final second, especially when assembling `24fps`/`30fps` clips in a `60fps` Resolve timeline!) and visually inspect a rendered frame strip before delivering clickable `file:///` links.
